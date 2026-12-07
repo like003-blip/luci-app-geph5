@@ -21,35 +21,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # ==========================================
-          # 路线 A：传统 IPK 环境 (OpenWrt 24.10.8 最新稳定版)
-          # ==========================================
-          - arch: x86_64
-            os_ver: 24.10.8
-            pkg_ext: ipk
-            sdk_url: https://downloads.openwrt.org/releases/24.10.8/targets/x86/64/openwrt-sdk-24.10.8-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
-            rust_target: x86_64-unknown-linux-musl
-
-          - arch: aarch64_generic
-            os_ver: 24.10.8
-            pkg_ext: ipk
-            sdk_url: https://downloads.openwrt.org/releases/24.10.8/targets/armsr/armv8/openwrt-sdk-24.10.8-armsr-armv8_gcc-13.3.0_musl.Linux-x86_64.tar.zst
-            rust_target: aarch64-unknown-linux-musl
-
-          # ==========================================
-          # 路线 B：全新 APK 环境 (OpenWrt 25.12.5)
-          # ==========================================
-          - arch: x86_64
-            os_ver: 25.12.5
-            pkg_ext: apk
-            sdk_url: https://downloads.openwrt.org/releases/25.12.5/targets/x86/64/openwrt-sdk-25.12.5-x86-64_gcc-14.3.0_musl.Linux-x86_64.tar.zst
-            rust_target: x86_64-unknown-linux-musl
-
           - arch: aarch64_generic
             os_ver: 25.12.5
             pkg_ext: apk
-            sdk_url: https://downloads.openwrt.org/releases/25.12.5/targets/armsr/armv8/openwrt-sdk-25.12.5-armsr-armv8_gcc-14.3.0_musl.Linux-x86_64.tar.zst
+            sdk_url: https://ftp.snt.utwente.nl/pub/software/openwrt/releases/25.12.5/targets/armsr/armv8/openwrt-sdk-25.12.5-armsr-armv8_gcc-14.3.0_musl.Linux-x86_64.tar.zst
             rust_target: aarch64-unknown-linux-musl
+
 
     steps:
       - name: 📥 Checkout Repository
