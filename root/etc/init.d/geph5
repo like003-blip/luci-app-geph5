@@ -14,8 +14,8 @@ start_instance() {
 	config_get_bool enabled "$cfg" enabled 0
 	[ "$enabled" -eq 1 ] || return 0
 
-	local current_control_port=$((BASE_CONTROL_PORT + INSTANCE_COUNT))
-	local current_pac_port=$((BASE_PAC_PORT + INSTANCE_COUNT))
+	local current_control_port=$((BASE_CONTROL_PORT + INSTANCE_COUNT * 2))
+	local current_pac_port=$((BASE_PAC_PORT + INSTANCE_COUNT * 2))
 	INSTANCE_COUNT=$((INSTANCE_COUNT + 1))
 
 	config_get secret "$cfg" secret "ABCD"
