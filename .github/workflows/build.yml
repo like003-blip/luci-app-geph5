@@ -73,7 +73,7 @@ jobs:
       - name: 📦 Download and Prepare OpenWrt SDK
         run: |
           echo "⬇️ 正在下载 SDK: ${{ matrix.sdk_url }}"
-          curl -fsSL -o sdk.tar.zst "${{ matrix.sdk_url }}"
+          wget -c --progress=dot:giga --tries=5 --timeout=30 -O sdk.tar.zst "${{ matrix.sdk_url }}"
 
           echo "✅ SDK 下载完成，开始解压..."
           mkdir -p openwrt-sdk
